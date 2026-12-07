@@ -106,6 +106,14 @@ test('text nobody can see is skipped, not failed, and opens up when the details 
   assert.deepEqual([open.summary.fail, open.summary.skipped], [1, 0]);
 });
 
+test('leading and trailing spaces are not measured, so a bright neighbour beside them does not count', async () => {
+  // The white strip sits only under the spaces, never under a letter. Before 730fe57 the text box took in the spaces and this failed.
+  const f = join(tmp, 'spaces.html');
+  writeFileSync(f, `<!doctype html><title>t</title><body style="margin:0;background:#000"><p style="margin:0;white-space:pre;font:20px monospace;color:#fff;background:linear-gradient(to right,#fff 0 30px,#000 30px)">      Gate B12      </p>`);
+  const r = await audit(browser, pathToFileURL(f).href, { scheme: 'dark' });
+  assert.deepEqual([r.summary.texts, r.summary.fail], [1, 0]);
+});
+
 test('the report page passes its own audit in every mode', async () => {
   const out = join(tmp, 'dogfood');
   spawnSync('node', [bin, 'demo/glass-fail.html', '--out', out]); // both schemes, so one section is all pass with its table closed
