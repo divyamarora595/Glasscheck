@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { resolve, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { launch, audit } from '../src/audit.js';
 import { renderText, renderHtml } from '../src/report.js';
@@ -53,7 +53,7 @@ try {
   const files = { json: join(out, 'report.json'), html: join(out, 'report.html') };
   writeFileSync(files.json, JSON.stringify({ source, runs }, null, 2));
   writeFileSync(files.html, renderHtml(runs, source, overlays.map((f) => readFileSync(f).toString('base64'))));
-  console.log(values.json ? JSON.stringify({ source, runs }, null, 2) : renderText(runs, source, files));
+  console.log(values.json ? JSON.stringify({ source, runs }, null, 2) : renderText(runs, source, { html: relative(process.cwd(), files.html) }));
   process.exit(runs.some((r) => r.summary.fail) ? 1 : 0);
 } catch (e) {
   console.error('glasscheck: ' + e.message);
