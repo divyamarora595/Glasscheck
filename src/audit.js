@@ -174,6 +174,6 @@ export async function audit(browser, url, { scheme = 'dark', level = 'AA', width
       foreground: hex(f.fg), worstBackground: f.m ? hex(f.m.bg) : null, size: f.px, weight: f.weight, panel: f.panel ? f.panel.selector : null,
     }));
     const fail = out.filter((f) => !f.pass).length;
-    return { url, scheme, level, reducedTransparency, truncated, summary: { texts: out.length, pass: out.length - fail, fail, skipped, fixable: panels.filter((p) => p.minAlpha !== null).length }, findings: out, panels };
+    return { url, scheme, level, reducedTransparency, truncated, page: { width: W, height: H }, summary: { texts: out.length, pass: out.length - fail, fail, skipped, fixable: panels.filter((p) => p.minAlpha !== null).length }, findings: out, panels };
   } finally { await ctx.close(); }
 }

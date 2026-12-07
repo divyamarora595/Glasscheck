@@ -61,14 +61,14 @@ export function renderHtml(runs, source, images) {
     return `<section class="glass${ok ? ' ok' : ''}" aria-labelledby="${id}">
 <h2 id="${id}">${esc(title(r))} <span class="badge ${ok ? 'pass' : 'fail'}">${ok ? 'All pass' : `${s.fail} fail`}</span></h2>
 <p class="mute">${s.texts} text runs checked against WCAG ${esc(r.level)}. ${s.pass} pass, ${s.fail} fail.${s.skipped ? ` ${s.skipped} hidden text runs were skipped.` : ''}</p>
-${images[i] ? `<img src="data:image/png;base64,${images[i]}" alt="Screenshot of the page with a box around each text line. Red boxes fail and green boxes pass. Each box has its measured ratio.">` : ''}
+${images[i] ? `<img src="data:image/png;base64,${images[i]}" width="${r.page.width}" height="${r.page.height}" alt="Screenshot of the page with a box around each text line. Red boxes fail and green boxes pass. Each box has its measured ratio.">` : ''}
 ${fixes ? `<h3>Lowest panel opacity that passes</h3><ul>${fixes}</ul>` : ''}
 <details${ok ? '' : ' open'}><summary>All ${s.texts} text runs</summary><div class="scroll" tabindex="0" role="region" aria-label="Findings for ${esc(title(r))}"><table><caption class="sr">Contrast results for ${esc(title(r))}</caption><thead><tr><th scope="col">Measured</th><th scope="col">Needs</th><th scope="col">Text</th><th scope="col">Element</th><th scope="col">Worst background</th></tr></thead><tbody>${rows}</tbody></table></div></details>
 </section>`;
   }).join('\n');
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glasscheck report</title><meta name="description" content="Contrast report for ${esc(source)}">
+<title>Glasscheck report</title><link rel="icon" href="data:,"><meta name="description" content="Contrast report for ${esc(source)}">
 <style>${CSS}</style></head>
 <body><main>
 <h1>Glass<span>check</span></h1>
