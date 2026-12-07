@@ -40,7 +40,9 @@ function collect() {
   for (let n; (n = walker.nextNode());) {
     const el = n.parentElement;
     if (!n.nodeValue.trim() || !el || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(el.tagName) || el.closest('[disabled],[aria-disabled="true"],[inert]')) continue;
-    const range = document.createRange(); range.selectNodeContents(n);
+    // Leading and trailing spaces paint nothing, so leave them out. Otherwise the box can reach into a neighbour, such as a badge border.
+    const v = n.nodeValue, start = v.search(/\S/), end = v.length - v.match(/\s*$/)[0].length;
+    const range = document.createRange(); range.setStart(n, start); range.setEnd(n, end);
     const rects = [...range.getClientRects()].filter((r) => r.width >= 1 && r.height >= 1);
     if (!rects.length || getComputedStyle(el).visibility === 'hidden') continue;
     if (!byEl.has(el)) byEl.set(el, []);
