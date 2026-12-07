@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boarding pass, readable glass card</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; font: 16px/1.5 system-ui, sans-serif; color: #f4f4f6;
+    background:
+      radial-gradient(circle at 22% 30%, #ffd37a 0, transparent 46%),
+      radial-gradient(circle at 82% 72%, #ff5d73 0, transparent 40%),
+      #1c1440;
+  }
+  .card {
+    position: absolute; left: 6%; top: 14%; width: 420px; padding: 32px; border-radius: 24px;
+    background: rgba(16, 16, 22, 0.88); backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  p { margin: 0 0 12px; }
+  .muted { color: rgba(244, 244, 246, 0.78); font-size: 14px; }
+  .big { font-size: 32px; font-weight: 700; letter-spacing: 0.02em; }
+  @media (prefers-color-scheme: light) {
+    body { color: #17171c; background: radial-gradient(circle at 22% 30%, #ffe9b8 0, transparent 50%), #e9f1ff; }
+    .card { background: rgba(255, 255, 255, 0.82); border-color: rgba(255, 255, 255, 0.7); }
+    .muted { color: rgba(23, 23, 28, 0.78); }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Boarding pass</h1>
+    <p class="muted">Flight UA 1426, Monday, December 7</p>
+    <p class="big">PHL to SFO</p>
+    <p>Gate B12, boarding starts at 7:40 AM</p>
+    <p class="muted">Seat 14C, Group 3, one carry-on included</p>
+  </main>
+</body>
+</html>
