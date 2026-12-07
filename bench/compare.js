@@ -49,7 +49,8 @@ const cold = await new Promise((done) => {
   const p = spawn('node', ['--input-type=module', '-e', child], { stdio: ['ignore', 'pipe', 'inherit'] });
   let out = '', peak = { rss: 0, pss: 0 };
   p.stdout.on('data', (d) => { out += d; });
-  const timer = setInterval(() => {
+  // shortcut: Chrome memory comes from /proc, so it is Linux only, port it if other systems need the number.
+  const timer = process.platform === 'linux' && setInterval(() => {
     // PSS splits shared pages between processes, so the sum is real memory. RSS counts shared pages once per process.
     const sum = { rss: 0, pss: 0 };
     for (const pid of execSync("pgrep -f chrome || true", { encoding: 'utf8' }).split('\n').filter(Boolean)) {
@@ -57,7 +58,7 @@ const cold = await new Promise((done) => {
     }
     peak = { rss: Math.max(peak.rss, sum.rss), pss: Math.max(peak.pss, sum.pss) };
   }, 50);
-  p.on('close', () => { clearInterval(timer); done({ ...JSON.parse(out), chromePeakPssMb: +(peak.pss / 1024).toFixed(1), chromePeakRssSummedMb: +(peak.rss / 1024).toFixed(1) }); });
+  p.on('close', () => { clearInterval(timer); done({ ...JSON.parse(out), chromePeakPssMb: timer ? +(peak.pss / 1024).toFixed(1) : null, chromePeakRssSummedMb: timer ? +(peak.rss / 1024).toFixed(1) : null }); });
 });
 
 const result = {
@@ -69,5 +70,5 @@ mkdirSync('docs/test-results', { recursive: true });
 writeFileSync('docs/test-results/benchmark.json', JSON.stringify(result, null, 2));
 
 const line = (r) => `- ${r.page}\n  - axe-core, ${r.axe.fail} fail, ${r.axe.pass} pass, ${r.axe.needsReview} needs review, ${r.axe.ms} ms\n  - Glasscheck, ${r.glasscheck.fail} fail, ${r.glasscheck.pass} pass, ${r.glasscheck.skippedHidden} hidden skipped, ${r.glasscheck.fixesFound} panel fix found, ${r.glasscheck.ms} ms`;
-writeFileSync('docs/test-results/benchmark.md', `# Benchmark\n\nRun on ${result.date.slice(0, 10)}. Node ${result.node}, Chrome ${chromeVersion}, ${result.os}, ${result.cpus} CPUs.\n\n${rows.map(line).join('\n')}\n\nCold start on glass-fail.html in a fresh process took ${cold.ms} ms. The Node process peaked at ${cold.nodeMaxRssMb} MB and all Chrome processes together peaked at ${cold.chromePeakPssMb} MB of real memory (PSS). Summed RSS, which counts shared pages more than once, was ${cold.chromePeakRssSummedMb} MB.\n\n${result.note}\n`);
+writeFileSync('docs/test-results/benchmark.md', `# Benchmark\n\nRun on ${result.date.slice(0, 10)}. Node ${result.node}, Chrome ${chromeVersion}, ${result.os}, ${result.cpus} CPUs.\n\n${rows.map(line).join('\n')}\n\nCold start on glass-fail.html in a fresh process took ${cold.ms} ms. The Node process peaked at ${cold.nodeMaxRssMb} MB. ${cold.chromePeakPssMb === null ? 'Chrome memory was not measured, because the sampling reads /proc and works on Linux only.' : `All Chrome processes together peaked at ${cold.chromePeakPssMb} MB of real memory (PSS). Summed RSS, which counts shared pages more than once, was ${cold.chromePeakRssSummedMb} MB.`}\n\n${result.note}\n`);
 console.log(JSON.stringify({ pages: rows.map((r) => [r.page, r.axe, r.glasscheck]), coldStart: cold }));
