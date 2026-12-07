@@ -112,6 +112,6 @@ test('the report page passes its own audit in every mode', async () => {
   const url = pathToFileURL(join(out, 'report.html')).href;
   for (const scheme of ['dark', 'light']) for (const reducedTransparency of [false, true]) {
     const r = await audit(browser, url, { scheme, reducedTransparency });
-    assert.equal(r.summary.fail, 0, `${scheme} reducedTransparency=${reducedTransparency}: ${r.findings.filter((f) => !f.pass).map((f) => f.text + ' ' + f.ratio).join(', ')}`);
+    assert.equal(r.summary.fail, 0, `${scheme} reducedTransparency=${reducedTransparency}: ${r.findings.filter((f) => !f.pass).map((f) => f.text + ' ' + f.ratio + ' ' + JSON.stringify({ selector: f.selector, foreground: f.foreground, worstBackground: f.worstBackground, size: f.size, weight: f.weight, panel: f.panel })).join(', ')}`);
   }
 });
