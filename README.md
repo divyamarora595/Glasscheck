@@ -4,6 +4,7 @@
 
 **Contrast checker for text on glass, blur and gradients. It reads real pixels.**
 
+[![ci](https://github.com/divyamarora595/Glasscheck/actions/workflows/ci.yml/badge.svg)](https://github.com/divyamarora595/Glasscheck/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ffb547)](LICENSE)
 ![Node 20+](https://img.shields.io/badge/node-20%2B-3ddc97)
 ![WCAG 1.4.3](https://img.shields.io/badge/WCAG-1.4.3%20text%20contrast-7c5cff)
@@ -19,8 +20,8 @@ Glass interfaces put text over blur, gradients and photos. Scanners such as axe-
 You need Node 20 or newer and Google Chrome. If Chrome is not found, set `GLASSCHECK_CHROME` to its path.
 
 ```bash
-git clone https://github.com/divyamarora595/glasscheck.git
-cd glasscheck
+git clone https://github.com/divyamarora595/Glasscheck.git
+cd Glasscheck
 npm install
 node bin/glasscheck.js demo/glass-fail.html
 ```
@@ -40,21 +41,42 @@ glasscheck <url or file> [options]
 
 The exit code is 0 when everything passes, 1 when any text fails and 2 on an error. That makes it work in CI.
 
-This is the real output for the failing demo page.
+This is the real output for the failing demo page, saved in [docs/test-results/cli-glass-fail.txt](docs/test-results/cli-glass-fail.txt).
 
 ```text
 glasscheck  demo/glass-fail.html  WCAG AA
 
 Dark mode: 5 texts, 0 pass, 5 fail
   FAIL  2.31:1  needs 3  main.card > h1  "Boarding pass"
-  FAIL  1.75:1  needs 4.5  main.card > p.muted  "Flight UA 1426, Monday, December 7"
+  FAIL  1.74:1  needs 4.5  main.card > p.muted  "Flight UA 1426, Monday, December 7"
   FAIL  2.04:1  needs 3  main.card > p.big  "PHL to SFO"
   FAIL  2.23:1  needs 4.5  main.card > p  "Gate B12, boarding starts at 7:40 AM"
-  FAIL  2.01:1  needs 4.5  main.card > p.muted  "Seat 14C, Group 3, one carry-on included"
+  FAIL  1.99:1  needs 4.5  main.card > p.muted  "Seat 14C, Group 3, one carry-on included"
   FIX   main.card  background-color: rgba(16, 16, 22, 0.65);  (now 0.18)
 
-Report: glasscheck-report/report.html
+Light mode: 5 texts, 5 pass, 0 fail
+
+Report: glasscheck-report\report.html
 ```
+
+## Use in CI
+
+The repo is also a GitHub Action. It runs Glasscheck with the Chrome on the runner, fails the step when any text fails, and uploads the report folder as the `glasscheck-report` artifact, also when the step fails.
+
+```yaml
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: divyamarora595/Glasscheck@main
+        with:
+          page: demo/glass-pass.html # a URL, or a file in your repo
+          scheme: both # light, dark or both
+          level: AA # AA or AAA
+```
+
+The `action` job in [ci.yml](.github/workflows/ci.yml) runs this action on `demo/glass-pass.html` on every push.
 
 ## Features
 
@@ -76,7 +98,7 @@ Report: glasscheck-report/report.html
 
 ## How it compares
 
-**axe-core** is the reference for accessibility rules. It is faster and covers far more than contrast. In the benchmark it took between 39 and 43 ms per page, and Glasscheck took between 175 and 953 ms. On a solid background the two give the same ratio, and a test checks that. On glass and gradients axe-core left all 12 text runs as needs review, and Glasscheck decided all 12 of them.
+**axe-core** is the reference for accessibility rules. It is faster and covers far more than contrast. In the benchmark it took between 44 and 51 ms per page, and Glasscheck took between 508 and 1276 ms. On a solid background the two give the same ratio, and a test checks that. On glass and gradients axe-core left all 12 text runs as needs review, and Glasscheck decided all 12 of them.
 
 **contrastcap** also samples rendered pixels to settle axe-core's needs review items. I read its README and did not run it. By its README it ships as an MCP server with a command line, samples a 5 by 3 grid of pixels and suggests a new text colour. Glasscheck reads every pixel in the line and suggests a panel opacity. If you want a tool that an assistant calls through MCP, contrastcap already does that and Glasscheck does not.
 
@@ -84,12 +106,12 @@ Report: glasscheck-report/report.html
 
 ## Numbers
 
-Every number comes from a file in this repo. The runs were done on 2026-12-07 on Linux with Node 22.23.5 and Chrome 158.0.8127.88.
+Every number comes from a file in this repo. The runs were done on 2026-12-07 on my machine, Windows 11 build 26300, with Node 22.23.5 and Chrome 158.0.8127.108.
 
-- Tests, 19 of 19 pass. Line coverage is 88.13 percent. See [docs/test-results/tests.txt](docs/test-results/tests.txt).
+- Tests, 20 of 20 pass. Line coverage is 87.99 percent. See [docs/test-results/tests.txt](docs/test-results/tests.txt).
 - Accessibility scan of the report page with axe-core, 0 violations in dark and light mode. See [docs/test-results/a11y.md](docs/test-results/a11y.md).
 - Lighthouse on the report page, desktop preset, performance 97, accessibility 100, best practices 100, SEO 100. Performance is held back by the size of the page, because the screenshots are embedded in it. See [docs/test-results/lighthouse.json](docs/test-results/lighthouse.json).
-- Speed and memory, one page in a fresh process takes 1.3 seconds. The Node process peaks at 155 MB. All of Chrome together peaks at 308 MB of real memory. See [docs/test-results/benchmark.md](docs/test-results/benchmark.md).
+- Speed and memory, one page in a fresh process takes 1496 ms. The Node process peaks at 125.7 MB. Chrome memory is only measured on Linux, so this run has no number for it. See [docs/test-results/benchmark.md](docs/test-results/benchmark.md).
 
 The test stack is described in [docs/TESTING.md](docs/TESTING.md).
 
@@ -101,7 +123,8 @@ The test stack is described in [docs/TESTING.md](docs/TESTING.md).
 - Text inside closed sections is skipped, and so are disabled controls, because WCAG exempts inactive components.
 - Animated and video backgrounds are measured in one frame with animation turned off.
 - The demo backgrounds are generated gradients, not photos. I have not tested photo backgrounds.
-- The tool ran on one machine, Linux with Chrome 158. The CI workflow is in the repo and has not run yet.
+- It is tested in two places, my machine with Windows 11 and Chrome 158, and ubuntu-latest in GitHub Actions. Fonts render differently on each, so a few measured ratios differ slightly.
+- CI runs 1 to 3 failed and run 4 on commit 730fe57 passed. One test failed on the GitHub runner. The box for the text Light mode took in the space after it and reached into the green border of the badge next to it. Commit 730fe57 leaves leading and trailing spaces out of every text box, and a regression test covers it.
 
 ## Roadmap
 
@@ -109,7 +132,6 @@ These are ideas, not promises.
 
 - Suggest a text colour when no panel opacity can pass.
 - Split the capture so tall pages work.
-- Ship as a GitHub Action.
 
 ## Contributing
 
