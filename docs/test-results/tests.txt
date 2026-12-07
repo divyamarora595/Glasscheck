@@ -1,30 +1,31 @@
-✔ glass card that fails gets a minimal opacity, and the fix holds when applied (2889.881903ms)
-✔ the same card passes in light mode, so scheme is really switched (469.358737ms)
-✔ reduced transparency is applied and changes the result (1585.527303ms)
-✔ readable glass passes in both schemes (863.995491ms)
-✔ level AAA is stricter than AA (1159.051521ms)
-✔ on a solid background our ratio matches axe-core (734.314651ms)
-✔ on a gradient axe cannot decide, but we do (908.04228ms)
-✔ the cli exits 1 on failure, 0 on pass, 2 on bad input, and writes the report files (6699.533209ms)
-✔ text nobody can see is skipped, not failed, and opens up when the details open (618.826983ms)
-✔ the report page passes its own audit in every mode (6800.667708ms)
-✔ black on white is 21 to 1 (0.930589ms)
-✔ ratio does not depend on argument order (0.136268ms)
-✔ known WCAG pair #767676 on white is 4.54 (0.08506ms)
-✔ half transparent white over black is mid grey (0.757091ms)
-✔ required ratio follows text size, weight and level (0.220039ms)
-✔ worstOver picks the hardest pixel and ignores pixels outside the rectangle (0.253808ms)
-✔ decodePng reads 3 channel PNG with all five filters (1.818865ms)
-✔ decodePng reads 4 channel PNG with all five filters (1.563897ms)
-✔ decodePng rejects data that is not a PNG (0.471545ms)
-ℹ tests 19
+✔ glass card that fails gets a minimal opacity, and the fix holds when applied (5779.5121ms)
+✔ the same card passes in light mode, so scheme is really switched (1311.2638ms)
+✔ reduced transparency is applied and changes the result (4794.1837ms)
+✔ readable glass passes in both schemes (2994.7393ms)
+✔ level AAA is stricter than AA (3453.4567ms)
+✔ on a solid background our ratio matches axe-core (1675.4813ms)
+✔ on a gradient axe cannot decide, but we do (2580.1717ms)
+✔ the cli exits 1 on failure, 0 on pass, 2 on bad input, and writes the report files (8389.8914ms)
+✔ text nobody can see is skipped, not failed, and opens up when the details open (2043.2315ms)
+✔ leading and trailing spaces are not measured, so a bright neighbour beside them does not count (1050.5341ms)
+✔ the report page passes its own audit in every mode (17837.8502ms)
+✔ black on white is 21 to 1 (1.0786ms)
+✔ ratio does not depend on argument order (0.1313ms)
+✔ known WCAG pair #767676 on white is 4.54 (0.1119ms)
+✔ half transparent white over black is mid grey (0.8941ms)
+✔ required ratio follows text size, weight and level (0.2214ms)
+✔ worstOver picks the hardest pixel and ignores pixels outside the rectangle (0.3081ms)
+✔ decodePng reads 3 channel PNG with all five filters (3.5849ms)
+✔ decodePng reads 4 channel PNG with all five filters (0.7136ms)
+✔ decodePng rejects data that is not a PNG (0.7307ms)
+ℹ tests 20
 ℹ suites 0
-ℹ pass 19
+ℹ pass 20
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 23364.348267
+ℹ duration_ms 53092.6104
 ℹ start of coverage report
 ℹ ------------------------------------------------------------------
 ℹ file              | line % | branch % | funcs % | uncovered lines
@@ -32,14 +33,14 @@
 ℹ bin               |        |          |         | 
 ℹ  glasscheck.js    | 100.00 |    50.00 |  100.00 | 
 ℹ src               |        |          |         | 
-ℹ  audit.js         |  60.34 |    85.71 |   74.19 | 19-74 153-167
+ℹ  audit.js         |  59.67 |    85.71 |   74.19 | 19-76 155-169
 ℹ  contrast.js      | 100.00 |   100.00 |  100.00 | 
 ℹ  png.js           | 100.00 |    97.37 |  100.00 | 
-ℹ  report.js        | 100.00 |    75.61 |  100.00 | 
+ℹ  report.js        | 100.00 |    73.81 |  100.00 | 
 ℹ test              |        |          |         | 
-ℹ  audit.test.js    | 100.00 |   100.00 |   91.67 | 
+ℹ  audit.test.js    | 100.00 |   100.00 |   92.00 | 
 ℹ  contrast.test.js | 100.00 |    97.56 |  100.00 | 
 ℹ ------------------------------------------------------------------
-ℹ all files         |  88.13 |    89.50 |   89.36 | 
+ℹ all files         |  87.99 |    89.17 |   89.47 | 
 ℹ ------------------------------------------------------------------
 ℹ end of coverage report

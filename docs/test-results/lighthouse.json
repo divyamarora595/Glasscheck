@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-07T14:58:04.318Z",
+  "date": "2026-12-07T16:35:22.137Z",
   "lighthouse": "13.7.0",
-  "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
   "preset": "desktop",
-  "url": "report.html made from demo/glass-fail.html, served on localhost with python http.server",
+  "url": "report.html made from demo/glass-fail.html, served on localhost with a small Node static server",
   "scores": {
     "performance": 97,
     "accessibility": 100,
@@ -11,14 +11,15 @@
     "seo": 100
   },
   "auditsBelowFull": [
-    "first-contentful-paint 0.87",
+    "first-contentful-paint 0.88",
     "largest-contentful-paint 0.95",
     "speed-index 0.97",
+    "bf-cache 0",
     "document-latency-insight 0.5"
   ],
   "metrics": {
-    "firstContentfulPaintMs": 992,
-    "largestContentfulPaintMs": 992,
+    "firstContentfulPaintMs": 975,
+    "largestContentfulPaintMs": 975,
     "totalBlockingTimeMs": 0,
     "cumulativeLayoutShift": 0
   }

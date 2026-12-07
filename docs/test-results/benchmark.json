@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-07T14:59:26.449Z",
+  "date": "2026-12-07T16:34:40.865Z",
   "node": "v22.23.5",
-  "chrome": "158.0.8127.88",
-  "os": "Linux 6.18.44-fc-v1300",
-  "cpus": 2,
+  "chrome": "158.0.8127.108",
+  "os": "Windows_NT 10.0.26300",
+  "cpus": 8,
   "note": "One run per page after the browser is warm. Cold start is one fresh process on demo/glass-fail.html, dark mode, one scheme.",
   "pages": [
     {
@@ -12,14 +12,14 @@
         "fail": 0,
         "pass": 0,
         "needsReview": 5,
-        "ms": 41
+        "ms": 44
       },
       "glasscheck": {
         "fail": 5,
         "pass": 0,
         "skippedHidden": 0,
         "fixesFound": 1,
-        "ms": 953
+        "ms": 1060
       }
     },
     {
@@ -28,14 +28,14 @@
         "fail": 0,
         "pass": 0,
         "needsReview": 5,
-        "ms": 39
+        "ms": 48
       },
       "glasscheck": {
         "fail": 0,
         "pass": 5,
         "skippedHidden": 0,
         "fixesFound": 0,
-        "ms": 447
+        "ms": 589
       }
     },
     {
@@ -44,14 +44,14 @@
         "fail": 0,
         "pass": 0,
         "needsReview": 2,
-        "ms": 39
+        "ms": 49
       },
       "glasscheck": {
         "fail": 2,
         "pass": 0,
         "skippedHidden": 0,
         "fixesFound": 0,
-        "ms": 423
+        "ms": 1276
       }
     },
     {
@@ -60,21 +60,21 @@
         "fail": 1,
         "pass": 1,
         "needsReview": 0,
-        "ms": 43
+        "ms": 51
       },
       "glasscheck": {
         "fail": 1,
         "pass": 1,
         "skippedHidden": 0,
         "fixesFound": 0,
-        "ms": 175
+        "ms": 508
       }
     }
   ],
   "coldStart": {
-    "ms": 1321,
-    "nodeMaxRssMb": 154.6,
-    "chromePeakPssMb": 307.9,
-    "chromePeakRssSummedMb": 718.1
+    "ms": 1496,
+    "nodeMaxRssMb": 125.7,
+    "chromePeakPssMb": null,
+    "chromePeakRssSummedMb": null
   }
 }

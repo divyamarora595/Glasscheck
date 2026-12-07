@@ -1,0 +1,13 @@
+glasscheck  demo/glass-fail.html  WCAG AA
+
+Dark mode: 5 texts, 0 pass, 5 fail
+  FAIL  2.31:1  needs 3  main.card > h1  "Boarding pass"
+  FAIL  1.74:1  needs 4.5  main.card > p.muted  "Flight UA 1426, Monday, December 7"
+  FAIL  2.04:1  needs 3  main.card > p.big  "PHL to SFO"
+  FAIL  2.23:1  needs 4.5  main.card > p  "Gate B12, boarding starts at 7:40 AM"
+  FAIL  1.99:1  needs 4.5  main.card > p.muted  "Seat 14C, Group 3, one carry-on included"
+  FIX   main.card  background-color: rgba(16, 16, 22, 0.65);  (now 0.18)
+
+Light mode: 5 texts, 5 pass, 0 fail
+
+Report: glasscheck-report\report.html
