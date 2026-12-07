@@ -1,0 +1,19 @@
+{
+  "name": "glasscheck",
+  "version": "0.1.0",
+  "description": "Contrast checker for text on glass, blur and gradients. Reads real pixels and finds the lowest panel opacity that passes.",
+  "type": "module",
+  "bin": { "glasscheck": "bin/glasscheck.js" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test --test-reporter=spec",
+    "test:record": "node scripts/record-tests.js",
+    "bench": "node bench/compare.js",
+    "a11y": "node scripts/a11y-scan.js",
+    "screenshots": "node scripts/screenshots.js"
+  },
+  "license": "MIT",
+  "dependencies": { "playwright-core": "^1.65.2" },
+  "devDependencies": { "axe-core": "^4.14.1" }
+}
