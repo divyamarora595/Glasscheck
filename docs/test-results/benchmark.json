@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-07T14:53:48.457Z",
+  "node": "v22.23.5",
+  "chrome": "158.0.8127.88",
+  "os": "Linux 6.18.44-fc-v1300",
+  "cpus": 2,
+  "note": "One run per page after the browser is warm. Cold start is one fresh process on demo/glass-fail.html, dark mode, one scheme.",
+  "pages": [
+    {
+      "page": "glass-fail.html",
+      "axe": {
+        "fail": 0,
+        "pass": 0,
+        "needsReview": 5,
+        "ms": 43
+      },
+      "glasscheck": {
+        "fail": 5,
+        "pass": 0,
+        "needsReview": 0,
+        "fixesFound": 1,
+        "ms": 984
+      }
+    },
+    {
+      "page": "glass-pass.html",
+      "axe": {
+        "fail": 0,
+        "pass": 0,
+        "needsReview": 5,
+        "ms": 46
+      },
+      "glasscheck": {
+        "fail": 0,
+        "pass": 5,
+        "needsReview": 0,
+        "fixesFound": 0,
+        "ms": 413
+      }
+    },
+    {
+      "page": "gradient-hero.html",
+      "axe": {
+        "fail": 0,
+        "pass": 0,
+        "needsReview": 2,
+        "ms": 37
+      },
+      "glasscheck": {
+        "fail": 2,
+        "pass": 0,
+        "needsReview": 0,
+        "fixesFound": 0,
+        "ms": 441
+      }
+    },
+    {
+      "page": "solid-fail.html",
+      "axe": {
+        "fail": 1,
+        "pass": 1,
+        "needsReview": 0,
+        "ms": 45
+      },
+      "glasscheck": {
+        "fail": 1,
+        "pass": 1,
+        "needsReview": 0,
+        "fixesFound": 0,
+        "ms": 213
+      }
+    }
+  ],
+  "coldStart": {
+    "ms": 1344,
+    "nodeMaxRssMb": 149.6,
+    "chromePeakPssMb": 306.5,
+    "chromePeakRssSummedMb": 712.6
+  }
+}

@@ -1,0 +1,44 @@
+✔ glass card that fails gets a minimal opacity, and the fix holds when applied (3227.704455ms)
+✔ the same card passes in light mode, so scheme is really switched (403.430834ms)
+✔ reduced transparency is applied and changes the result (1741.795984ms)
+✔ readable glass passes in both schemes (878.975235ms)
+✔ level AAA is stricter than AA (1077.72112ms)
+✔ on a solid background our ratio matches axe-core (542.99111ms)
+✔ on a gradient axe cannot decide, but we do (1045.34848ms)
+✔ the cli exits 1 on failure, 0 on pass, 2 on bad input, and writes the report files (7470.251036ms)
+✔ the report page passes its own audit in every mode (6757.493668ms)
+✔ black on white is 21 to 1 (0.772221ms)
+✔ ratio does not depend on argument order (0.152201ms)
+✔ known WCAG pair #767676 on white is 4.54 (0.072515ms)
+✔ half transparent white over black is mid grey (0.583994ms)
+✔ required ratio follows text size, weight and level (0.300523ms)
+✔ worstOver picks the hardest pixel and ignores pixels outside the rectangle (0.241392ms)
+✔ decodePng reads 3 channel PNG with all five filters (1.483606ms)
+✔ decodePng reads 4 channel PNG with all five filters (1.313781ms)
+✔ decodePng rejects data that is not a PNG (0.390492ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23930.761291
+ℹ start of coverage report
+ℹ ------------------------------------------------------------------
+ℹ file              | line % | branch % | funcs % | uncovered lines
+ℹ ------------------------------------------------------------------
+ℹ bin               |        |          |         | 
+ℹ  glasscheck.js    | 100.00 |    50.00 |  100.00 | 
+ℹ src               |        |          |         | 
+ℹ  audit.js         |  60.23 |    84.78 |   72.41 | 19-73 150-164
+ℹ  contrast.js      | 100.00 |   100.00 |  100.00 | 
+ℹ  png.js           | 100.00 |    97.37 |  100.00 | 
+ℹ  report.js        | 100.00 |    62.50 |  100.00 | 
+ℹ test              |        |          |         | 
+ℹ  audit.test.js    | 100.00 |   100.00 |   90.91 | 
+ℹ  contrast.test.js | 100.00 |    97.56 |  100.00 | 
+ℹ ------------------------------------------------------------------
+ℹ all files         |  88.07 |    88.79 |   88.89 | 
+ℹ ------------------------------------------------------------------
+ℹ end of coverage report

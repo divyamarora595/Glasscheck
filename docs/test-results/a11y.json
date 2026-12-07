@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-07T14:54:26.808Z",
+  "tool": "axe-core 4.14.1",
+  "chrome": "158.0.8127.88",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "page": "report.html made from demo/glass-fail.html",
+  "runs": [
+    {
+      "colorScheme": "dark",
+      "violations": [],
+      "passedRules": 38,
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "nodes": 48
+        }
+      ],
+      "inapplicableRules": 52,
+      "glasscheck": {
+        "texts": 80,
+        "pass": 65,
+        "fail": 15
+      }
+    },
+    {
+      "colorScheme": "light",
+      "violations": [],
+      "passedRules": 38,
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "nodes": 48
+        }
+      ],
+      "inapplicableRules": 52,
+      "glasscheck": {
+        "texts": 80,
+        "pass": 65,
+        "fail": 15
+      }
+    }
+  ]
+}

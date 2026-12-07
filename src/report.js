@@ -6,7 +6,7 @@ export function renderText(runs, source, files) {
   const out = [`glasscheck  ${source}  WCAG ${runs[0].level}`, ''];
   for (const r of runs) {
     const s = r.summary;
-    out.push(`${title(r)}: ${s.texts} texts, ${s.pass} pass, ${s.fail} fail${r.truncated ? ' (page cut at 16000px)' : ''}`);
+    out.push(`${title(r)}: ${s.texts} texts, ${s.pass} pass, ${s.fail} fail${s.skipped ? `, ${s.skipped} hidden and skipped` : ''}${r.truncated ? ' (page cut at 16000px)' : ''}`);
     for (const f of r.findings.filter((x) => !x.pass)) {
       out.push(`  FAIL  ${f.ratio === null ? 'n/a' : fmt(f.ratio)}  needs ${f.required}  ${f.selector}  "${f.text}"`);
     }
@@ -60,7 +60,7 @@ export function renderHtml(runs, source, images) {
     const fixes = r.panels.map((p) => `<li><code>${esc(p.selector)}</code> ${p.minAlpha !== null ? `<code>${esc(p.css)}</code> <span class="mute">now ${+p.current.toFixed(2)}</span>` : esc(p.reason)}</li>`).join('');
     return `<section class="glass${ok ? ' ok' : ''}" aria-labelledby="${id}">
 <h2 id="${id}">${esc(title(r))} <span class="badge ${ok ? 'pass' : 'fail'}">${ok ? 'All pass' : `${s.fail} fail`}</span></h2>
-<p class="mute">${s.texts} text runs checked against WCAG ${esc(r.level)}. ${s.pass} pass, ${s.fail} fail.</p>
+<p class="mute">${s.texts} text runs checked against WCAG ${esc(r.level)}. ${s.pass} pass, ${s.fail} fail.${s.skipped ? ` ${s.skipped} hidden text runs were skipped.` : ''}</p>
 ${images[i] ? `<img src="data:image/png;base64,${images[i]}" alt="Screenshot of the page with a box around each text line. Red boxes fail and green boxes pass. Each box has its measured ratio.">` : ''}
 ${fixes ? `<h3>Lowest panel opacity that passes</h3><ul>${fixes}</ul>` : ''}
 <details${ok ? '' : ' open'}><summary>All ${s.texts} text runs</summary><div class="scroll" tabindex="0" role="region" aria-label="Findings for ${esc(title(r))}"><table><caption class="sr">Contrast results for ${esc(title(r))}</caption><thead><tr><th scope="col">Measured</th><th scope="col">Needs</th><th scope="col">Text</th><th scope="col">Element</th><th scope="col">Worst background</th></tr></thead><tbody>${rows}</tbody></table></div></details>

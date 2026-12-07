@@ -98,9 +98,17 @@ test('the cli exits 1 on failure, 0 on pass, 2 on bad input, and writes the repo
   assert.equal(json.runs[0].summary.fail, 0);
 });
 
+test('text nobody can see is skipped, not failed, and opens up when the details open', async () => {
+  const page = (open) => { const f = join(tmp, `details-${open}.html`); writeFileSync(f, `<!doctype html><title>t</title><body style="background:#fff"><details${open ? ' open' : ''}><summary style="color:#000">More</summary><p style="color:#fff">White on white</p></details>`); return pathToFileURL(f).href; };
+  const closed = await audit(browser, page(false), { scheme: 'dark' });
+  assert.deepEqual([closed.summary.fail, closed.summary.skipped], [0, 1]);
+  const open = await audit(browser, page(true), { scheme: 'dark' });
+  assert.deepEqual([open.summary.fail, open.summary.skipped], [1, 0]);
+});
+
 test('the report page passes its own audit in every mode', async () => {
   const out = join(tmp, 'dogfood');
-  spawnSync('node', [bin, 'demo/glass-fail.html', '--scheme', 'dark', '--out', out]);
+  spawnSync('node', [bin, 'demo/glass-fail.html', '--out', out]); // both schemes, so one section is all pass with its table closed
   const url = pathToFileURL(join(out, 'report.html')).href;
   for (const scheme of ['dark', 'light']) for (const reducedTransparency of [false, true]) {
     const r = await audit(browser, url, { scheme, reducedTransparency });
