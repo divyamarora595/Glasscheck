@@ -1,0 +1,27 @@
+name: Glasscheck
+description: Check text contrast on glass, blur and gradients by reading real pixels.
+inputs:
+  page:
+    description: URL of the page, or a file path relative to the workspace
+    required: true
+  scheme:
+    description: light, dark or both
+    default: both
+  level:
+    description: AA or AAA
+    default: AA
+runs:
+  using: composite
+  steps:
+    - run: npm ci --omit=dev --prefix "$GITHUB_ACTION_PATH"
+      shell: bash
+    # Inputs go through env so a page name cannot inject shell code.
+    - run: node "$GITHUB_ACTION_PATH/bin/glasscheck.js" "$PAGE" --scheme "$SCHEME" --level "$LEVEL" --out glasscheck-report
+      shell: bash
+      env:
+        PAGE: ${{ inputs.page }}
+        SCHEME: ${{ inputs.scheme }}
+        LEVEL: ${{ inputs.level }}
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with: { name: glasscheck-report, path: glasscheck-report }
