@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-07T14:58:04.318Z",
+  "lighthouse": "13.7.0",
+  "chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "preset": "desktop",
+  "url": "report.html made from demo/glass-fail.html, served on localhost with python http.server",
+  "scores": {
+    "performance": 97,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "auditsBelowFull": [
+    "first-contentful-paint 0.87",
+    "largest-contentful-paint 0.95",
+    "speed-index 0.97",
+    "document-latency-insight 0.5"
+  ],
+  "metrics": {
+    "firstContentfulPaintMs": 992,
+    "largestContentfulPaintMs": 992,
+    "totalBlockingTimeMs": 0,
+    "cumulativeLayoutShift": 0
+  }
+}

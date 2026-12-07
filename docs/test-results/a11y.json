@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07T14:54:26.808Z",
+  "date": "2026-12-07T14:58:59.380Z",
   "tool": "axe-core 4.14.1",
   "chrome": "158.0.8127.88",
   "tags": [
@@ -24,9 +24,9 @@
       ],
       "inapplicableRules": 52,
       "glasscheck": {
-        "texts": 80,
-        "pass": 65,
-        "fail": 15
+        "texts": 49,
+        "pass": 49,
+        "fail": 0
       }
     },
     {
@@ -41,9 +41,9 @@
       ],
       "inapplicableRules": 52,
       "glasscheck": {
-        "texts": 80,
-        "pass": 65,
-        "fail": 15
+        "texts": 49,
+        "pass": 49,
+        "fail": 0
       }
     }
   ]

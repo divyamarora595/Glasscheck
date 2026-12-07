@@ -33,7 +33,7 @@ for (const name of pages) {
   rows.push({
     page: name,
     axe: { fail: count(axe.violations), pass: count(axe.passes), needsReview: count(axe.incomplete), ms: Math.round(axeMs) },
-    glasscheck: { fail: gc.summary.fail, pass: gc.summary.pass, needsReview: 0, skippedHidden: gc.summary.skipped, fixesFound: gc.summary.fixable, ms: Math.round(gcMs) },
+    glasscheck: { fail: gc.summary.fail, pass: gc.summary.pass, skippedHidden: gc.summary.skipped, fixesFound: gc.summary.fixable, ms: Math.round(gcMs) },
   });
 }
 await browser.close();
@@ -68,6 +68,6 @@ const result = {
 mkdirSync('docs/test-results', { recursive: true });
 writeFileSync('docs/test-results/benchmark.json', JSON.stringify(result, null, 2));
 
-const line = (r) => `- ${r.page}\n  - axe-core, ${r.axe.fail} fail, ${r.axe.pass} pass, ${r.axe.needsReview} needs review, ${r.axe.ms} ms\n  - Glasscheck, ${r.glasscheck.fail} fail, ${r.glasscheck.pass} pass, ${r.glasscheck.needsReview} needs review, ${r.glasscheck.fixesFound} panel fix found, ${r.glasscheck.ms} ms`;
+const line = (r) => `- ${r.page}\n  - axe-core, ${r.axe.fail} fail, ${r.axe.pass} pass, ${r.axe.needsReview} needs review, ${r.axe.ms} ms\n  - Glasscheck, ${r.glasscheck.fail} fail, ${r.glasscheck.pass} pass, ${r.glasscheck.skippedHidden} hidden skipped, ${r.glasscheck.fixesFound} panel fix found, ${r.glasscheck.ms} ms`;
 writeFileSync('docs/test-results/benchmark.md', `# Benchmark\n\nRun on ${result.date.slice(0, 10)}. Node ${result.node}, Chrome ${chromeVersion}, ${result.os}, ${result.cpus} CPUs.\n\n${rows.map(line).join('\n')}\n\nCold start on glass-fail.html in a fresh process took ${cold.ms} ms. The Node process peaked at ${cold.nodeMaxRssMb} MB and all Chrome processes together peaked at ${cold.chromePeakPssMb} MB of real memory (PSS). Summed RSS, which counts shared pages more than once, was ${cold.chromePeakRssSummedMb} MB.\n\n${result.note}\n`);
 console.log(JSON.stringify({ pages: rows.map((r) => [r.page, r.axe, r.glasscheck]), coldStart: cold }));

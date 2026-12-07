@@ -1,29 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testcase name="glass card that fails gets a minimal opacity, and the fix holds when applied" time="3.227704" classname="test"/>
-	<testcase name="the same card passes in light mode, so scheme is really switched" time="0.403431" classname="test"/>
-	<testcase name="reduced transparency is applied and changes the result" time="1.741796" classname="test"/>
-	<testcase name="readable glass passes in both schemes" time="0.878975" classname="test"/>
-	<testcase name="level AAA is stricter than AA" time="1.077721" classname="test"/>
-	<testcase name="on a solid background our ratio matches axe-core" time="0.542991" classname="test"/>
-	<testcase name="on a gradient axe cannot decide, but we do" time="1.045348" classname="test"/>
-	<testcase name="the cli exits 1 on failure, 0 on pass, 2 on bad input, and writes the report files" time="7.470251" classname="test"/>
-	<testcase name="the report page passes its own audit in every mode" time="6.757494" classname="test"/>
-	<testcase name="black on white is 21 to 1" time="0.000772" classname="test"/>
-	<testcase name="ratio does not depend on argument order" time="0.000152" classname="test"/>
-	<testcase name="known WCAG pair #767676 on white is 4.54" time="0.000073" classname="test"/>
-	<testcase name="half transparent white over black is mid grey" time="0.000584" classname="test"/>
-	<testcase name="required ratio follows text size, weight and level" time="0.000301" classname="test"/>
-	<testcase name="worstOver picks the hardest pixel and ignores pixels outside the rectangle" time="0.000241" classname="test"/>
-	<testcase name="decodePng reads 3 channel PNG with all five filters" time="0.001484" classname="test"/>
-	<testcase name="decodePng reads 4 channel PNG with all five filters" time="0.001314" classname="test"/>
-	<testcase name="decodePng rejects data that is not a PNG" time="0.000390" classname="test"/>
-	<!-- tests 18 -->
+	<testcase name="glass card that fails gets a minimal opacity, and the fix holds when applied" time="2.889882" classname="test"/>
+	<testcase name="the same card passes in light mode, so scheme is really switched" time="0.469359" classname="test"/>
+	<testcase name="reduced transparency is applied and changes the result" time="1.585527" classname="test"/>
+	<testcase name="readable glass passes in both schemes" time="0.863995" classname="test"/>
+	<testcase name="level AAA is stricter than AA" time="1.159052" classname="test"/>
+	<testcase name="on a solid background our ratio matches axe-core" time="0.734315" classname="test"/>
+	<testcase name="on a gradient axe cannot decide, but we do" time="0.908042" classname="test"/>
+	<testcase name="the cli exits 1 on failure, 0 on pass, 2 on bad input, and writes the report files" time="6.699533" classname="test"/>
+	<testcase name="text nobody can see is skipped, not failed, and opens up when the details open" time="0.618827" classname="test"/>
+	<testcase name="the report page passes its own audit in every mode" time="6.800668" classname="test"/>
+	<testcase name="black on white is 21 to 1" time="0.000931" classname="test"/>
+	<testcase name="ratio does not depend on argument order" time="0.000136" classname="test"/>
+	<testcase name="known WCAG pair #767676 on white is 4.54" time="0.000085" classname="test"/>
+	<testcase name="half transparent white over black is mid grey" time="0.000757" classname="test"/>
+	<testcase name="required ratio follows text size, weight and level" time="0.000220" classname="test"/>
+	<testcase name="worstOver picks the hardest pixel and ignores pixels outside the rectangle" time="0.000254" classname="test"/>
+	<testcase name="decodePng reads 3 channel PNG with all five filters" time="0.001819" classname="test"/>
+	<testcase name="decodePng reads 4 channel PNG with all five filters" time="0.001564" classname="test"/>
+	<testcase name="decodePng rejects data that is not a PNG" time="0.000472" classname="test"/>
+	<!-- tests 19 -->
 	<!-- suites 0 -->
-	<!-- pass 18 -->
+	<!-- pass 19 -->
 	<!-- fail 0 -->
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 23930.761291 -->
+	<!-- duration_ms 23364.348267 -->
 </testsuites>
